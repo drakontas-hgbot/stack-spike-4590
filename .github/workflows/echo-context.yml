@@ -1,0 +1,14 @@
+name: echo-context
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions: { contents: read, pull-requests: read }
+jobs:
+  echo-context:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}", EV: "${{ github.event_name }}", ACT: "${{ github.event.action }}", PR: "${{ github.event.pull_request.number }}", BASE: "${{ github.event.pull_request.base.ref }}", HEAD: "${{ github.event.pull_request.head.sha }}", STACK: "${{ toJSON(github.event.stack) }}", CHG: "${{ toJSON(github.event.changes) }}" }
+    steps:
+      - run: |
+          echo "event=$EV action=$ACT pr=$PR payload.base.ref=$BASE payload.head.sha=$HEAD GITHUB_SHA=$GITHUB_SHA"
+          echo "payload.stack=$STACK payload.changes=$CHG"
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '"api base.ref=\(.base.ref) head.sha=\(.head.sha) mergeable_state=\(.mergeable_state)"'
