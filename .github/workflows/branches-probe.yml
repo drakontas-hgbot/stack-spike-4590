@@ -1,0 +1,9 @@
+name: branches-probe
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "fired pr=${{ github.event.pull_request.number }} base=${{ github.event.pull_request.base.ref }} action=${{ github.event.action }}"
