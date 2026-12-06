@@ -1,0 +1,9 @@
+name: branches-never
+on:
+  pull_request:
+    branches: [zzz-never]
+jobs:
+  never:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "never-filter fired pr=${{ github.event.pull_request.number }} base=${{ github.event.pull_request.base.ref }} action=${{ github.event.action }}"
