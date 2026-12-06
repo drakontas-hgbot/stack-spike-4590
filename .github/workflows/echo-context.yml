@@ -12,3 +12,4 @@ jobs:
           echo "event=$EV action=$ACT pr=$PR payload.base.ref=$BASE payload.head.sha=$HEAD GITHUB_SHA=$GITHUB_SHA"
           echo "payload.stack=$STACK payload.changes=$CHG"
           gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '"api base.ref=\(.base.ref) head.sha=\(.head.sha) mergeable_state=\(.mergeable_state)"'
+          jq -c '{event_stack: .stack, pr_stack: .pull_request.stack}' "$GITHUB_EVENT_PATH"
